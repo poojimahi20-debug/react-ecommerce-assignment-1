@@ -3,17 +3,28 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Products from "./pages/Product";
 import ProductDetails from "./pages/ProductDetails";
+import Cart from "./pages/Cart";
 
 function App() {
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState([]);
+
+  const addToCart = (product, qty) => {
+    setCartItems([...cartItems, { ...product, qty }]);
+  };
+
+  const removeFromCart = (id) => {
+    setCartItems(cartItems.filter((item) => item.id !== id));
+  };
+
+  const cartCount = cartItems.reduce((total, item) => total + item.qty, 0);
 
   return (
     <BrowserRouter>
       <Navbar cartCount={cartCount} />
       <Routes>
         <Route path="/" element={<Products />} />
-        <Route path="/products/:id" element={<ProductDetails setCartCount={setCartCount} cartCount={cartCount} />} />
-        <Route path="/cart" element={<h1>Cart Page - Items: {cartCount}</h1>} />
+        <Route path="/products/:id" element={<ProductDetails addToCart={addToCart} />} />
+        <Route path="/cart" element={<Cart cartItems={cartItems} removeFromCart={removeFromCart} />} />
       </Routes>
     </BrowserRouter>
   );

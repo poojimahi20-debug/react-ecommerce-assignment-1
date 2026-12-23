@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 
-function ProductDetails({ setCartCount, cartCount }) {
+function ProductDetails({ addToCart }) {
   const { id } = useParams();
   const [qty, setQty] = useState(1);
 
@@ -12,10 +12,7 @@ function ProductDetails({ setCartCount, cartCount }) {
   ];
 
   const product = products.find((item) => item.id == id);
-
-  if (!product) {
-    return <h1>Product Not Found!</h1>
-  }
+  if (!product) return <h1>Product Not Found!</h1>
 
   return (
     <div>
@@ -29,7 +26,7 @@ function ProductDetails({ setCartCount, cartCount }) {
         <button onClick={() => setQty(qty + 1)}>+</button>
       </div>
       <br />
-      <button onClick={() => setCartCount(cartCount + qty)}>Add to Cart</button>
+      <button onClick={() => addToCart(product, qty)}>Add to Cart</button>
     </div>
   );
 }
