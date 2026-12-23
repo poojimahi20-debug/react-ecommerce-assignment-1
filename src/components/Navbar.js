@@ -1,12 +1,9 @@
+import { Link } from "react-router-dom";
+
 function Navbar({ cartCount }) {
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", padding: "15px", background: "#333", color: "white" }}>
-      <h2>MyStore</h2>
-      <div>
-        <span style={{ marginRight: "20px" }}>Home</span>
-        <span style={{ marginRight: "20px" }}>Products</span>
-        <span>Cart ({cartCount})</span>
-      </div>
+    <div>
+      <Link to="/">Home</Link> | <Link to="/cart">Cart - {cartCount}</Link>
     </div>
   );
 }
