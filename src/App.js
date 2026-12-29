@@ -1,30 +1,22 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState } from "react";
 import Navbar from "./components/Navbar";
-import Products from "./pages/Product";
+import Product from "./pages/Product";
 import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import "./App.css";
 
 function App() {
-  const [cartItems, setCartItems] = useState([]);
-
-  const addToCart = (product, qty) => {
-    setCartItems([...cartItems, { ...product, qty }]);
-  };
-
-  const removeFromCart = (id) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
-  };
-
-  const cartCount = cartItems.reduce((total, item) => total + item.qty, 0);
-
   return (
     <BrowserRouter>
-      <Navbar cartCount={cartCount} />
+      <Navbar />
       <Routes>
-        <Route path="/" element={<Products />} />
-        <Route path="/products/:id" element={<ProductDetails addToCart={addToCart} />} />
-        <Route path="/cart" element={<Cart cartItems={cartItems} removeFromCart={removeFromCart} />} />
+        <Route path="/" element={<Product />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </BrowserRouter>
   );
